@@ -44,6 +44,7 @@ function cleanItem(x: unknown): Item | null {
   const missed = Array.isArray(x.missed) ? x.missed.filter(isDate).slice(-20) : [];
   if (missed.length) it.missed = missed;
   if (isDate(x.carriedFrom)) it.carriedFrom = x.carriedFrom;
+  if (x.tentative === true) it.tentative = true;
   if (x.gcalId) it.gcalId = text(x.gcalId, 200);
   return it;
 }
@@ -56,6 +57,8 @@ function cleanSettings(x: unknown): Settings {
     if (typeof fallback === "number") {
       if (v !== "" && v != null && Number.isFinite(Number(v))) Object.assign(out, { [key]: Number(v) });
     } else if (key === "name") out.name = text(v, 30);
+    else if (key === "prioritySubjects") out.prioritySubjects = text(v, 200);
+    else if (key === "studyNotes") out.studyNotes = text(v, 500);
     else if (key === "theme") { if (v === "light" || v === "dark") out.theme = v; }
     else if (time(v)) Object.assign(out, { [key]: time(v) });
   }

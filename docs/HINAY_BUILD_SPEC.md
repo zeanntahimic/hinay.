@@ -5,6 +5,13 @@ Give this file and `hinay-reference.html` to Claude Code. Start with:
 
 ---
 
+> **Changed Dec 20, 2026 (this replaces anything below that disagrees):**
+> - Hinay will be on the Google Play Store. AI is **bring your own key** only. The owner's key never powers other users' AI.
+> - The app calls the chosen provider (Groq, Gemini, Grok, or a custom OpenAI-compatible address) **directly from the device**. There is no AI server function, no AI env vars and no server rate limit. Section 4's proxy is dropped; its three tasks and tone rules stay.
+> - The key lives only in Android secure storage (Keystore). Never in logs, sync, backups or exports.
+> - Data is local-first. Cloud sync is optional and off by default.
+> - AI results have a "Report this suggestion" option.
+
 ## 1. What Hinay is
 
 Hinay is a calm study planner for a university student in the Philippines who gets overwhelmed when work piles up. It shows the day's plan, a month calendar where each day "fills like a glass" with planned hours against free hours, exam and deadline countdowns, and study sessions that carry over when missed. AI helps break exams into sessions and rebalance overloaded days.

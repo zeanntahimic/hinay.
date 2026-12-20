@@ -23,6 +23,7 @@ export interface Item {
   carryCount?: number; // how many times a session was missed and moved
   missed?: string[]; // the dates it was missed on
   carriedFrom?: string;
+  tentative?: boolean; // the date or time still has to be confirmed
   gcalId?: string; // Phase 3: linked Google Calendar event
 }
 
@@ -47,6 +48,9 @@ export interface Settings {
   pomoStudy: number;
   pomoRest: number;
   theme: ThemeMode;
+  sleepBy: string; // "" = not set. These three are only used by the AI assistant.
+  prioritySubjects: string;
+  studyNotes: string;
 }
 
 export interface ClassSlot {
@@ -81,6 +85,7 @@ export const DEFAULT_SETTINGS: Settings = {
   name: "", weekday: 2, weekend: 5, commute: 30, rushCommute: 40, cookEat: 75, lunch: 30,
   studyEnd: "24:00", weekendStart: "13:30", dinner: "19:00", dinnerLen: 60,
   restDay: 0, restStart: "14:00", restEnd: "16:00", pomoStudy: 90, pomoRest: 30, theme: "auto",
+  sleepBy: "", prioritySubjects: "", studyNotes: "",
 };
 
 /** The kinds you can pick in the Add form. ("change" items come from the Schedule change form.) */

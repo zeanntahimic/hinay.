@@ -172,6 +172,15 @@ export type Level = "free" | "light" | "full" | "heavy";
 /** Study hours the day has. */
 export const cap = (d: string) => dayPlan(d).cap / 60;
 
+/** Study hours still open on a day. For today, only the time that is left. Negative = over-full. */
+export function freeHours(d: string, now = new Date()) {
+  const free = cap(d) - load(d), windows = dayPlan(d).windows.filter((w) => w.kind === "study");
+  if (d !== today() || !windows.length) return free;
+  const nowMins = now.getHours() * 60 + now.getMinutes();
+  const left = windows.reduce((t, w) => t + studyMins(Math.max(0, w.end - Math.max(w.start, nowMins))), 0) / 60;
+  return Math.min(free, left);
+}
+
 /** Planned hours. Things done in a gap between classes don't use up study time. */
 export function load(d: string) {
   const inGap = (i: Item) => {
